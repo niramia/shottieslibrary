@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Shotties_Library</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <i class="ti ti-books"></i>
+      <span>SHOTTIES_LIBRARY</span>
+    </div>
+    <h2>Selamat Datang</h2>
+    <p>Masuk untuk melanjutkan ke sistem</p>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="login-user" placeholder="admin / user" value="admin">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <div class="password-wrap">
+        <input type="password" id="login-pass" placeholder="••••••" value="123456">
+        <i class="ti ti-eye toggle-password" id="toggle-pass-icon" onclick="togglePassword()"></i>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="doLogin()">Masuk</button>
+    <div class="forgot">Lupa password?</div>
+    <div class="login-roles">
+      <div class="role-btn" onclick="setRole('admin')"><i class="ti ti-shield-check"></i> Login Admin</div>
+      <div class="role-btn" onclick="setRole('user')"><i class="ti ti-user"></i> Login User</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/script.js"></script>
+<script>
+  function setRole(role) {
+    document.getElementById('login-user').value = role === 'admin' ? 'admin' : 'user';
+    document.getElementById('login-pass').value = '123456';
+  }
+
+  function togglePassword() {
+    const input = document.getElementById('login-pass');
+    const icon = document.getElementById('toggle-pass-icon');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.classList.remove('ti-eye');
+      icon.classList.add('ti-eye-off');
+    } else {
+      input.type = 'password';
+      icon.classList.remove('ti-eye-off');
+      icon.classList.add('ti-eye');
+    }
+  }
+
+  function doLogin() {
+    const u = document.getElementById('login-user').value.trim().toLowerCase();
+    if (u === 'admin') {
+      window.location.href = 'admin/dashboard.html';
+    } else if (u === 'user') {
+      window.location.href = 'user/dashboard.html';
+    } else {
+      showToast('Username tidak ditemukan!');
+    }
+  }
+</script>
+</body>
+</html>

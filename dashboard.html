@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin - Shotties_Library</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <i class="ti ti-books"></i>
+      <span>SHOTTIES_LIBRARY</span>
+    </div>
+    <div class="sidebar-user">
+      <b>Administrator</b>
+      Masuk sebagai Admin
+    </div>
+    <div style="padding-top:8px;">
+      <a class="nav-item active" data-page="dashboard.html" href="dashboard.html"><i class="ti ti-layout-dashboard"></i>Dashboard</a>
+      <a class="nav-item" data-page="buku.html" href="buku.html"><i class="ti ti-book"></i>Data Buku</a>
+      <a class="nav-item" data-page="anggota.html" href="anggota.html"><i class="ti ti-users"></i>Data Anggota</a>
+      <a class="nav-item" data-page="peminjaman.html" href="peminjaman.html"><i class="ti ti-arrow-bar-right"></i>Peminjaman</a>
+      <a class="nav-item" data-page="pengembalian.html" href="pengembalian.html"><i class="ti ti-arrow-bar-left"></i>Pengembalian</a>
+    </div>
+    <div class="sidebar-footer">
+      <a class="btn-logout" href="../index.html" style="text-decoration:none;"><i class="ti ti-logout"></i>Keluar</a>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <h1>Dashboard Admin</h1>
+      <div class="topbar-right">
+        <i class="ti ti-bell" style="font-size:20px;cursor:pointer;color:#555;"></i>
+        <div class="account-menu">
+          <i class="ti ti-user-circle account-trigger" style="font-size:22px;color:#4F6815;" onclick="toggleAccountMenu(event)"></i>
+          <div class="account-dropdown" id="account-dropdown">
+            <a href="#" onclick="openModal('modal-profil','Profil Saya');return false;"><i class="ti ti-user"></i>Profil</a>
+            <a href="../index.html"><i class="ti ti-logout"></i>Keluar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-area">
+
+      <div class="stat-grid">
+        <div class="stat-card blue"><div class="sc-label">Total Buku</div><div class="sc-value">1.200</div></div>
+        <div class="stat-card green"><div class="sc-label">Total Anggota</div><div class="sc-value">350</div></div>
+        <div class="stat-card orange"><div class="sc-label">Buku Dipinjam</div><div class="sc-value">80</div></div>
+        <div class="stat-card red"><div class="sc-label">Buku Tersedia</div><div class="sc-value">1.120</div></div>
+      </div>
+      <div class="book-section">
+        <div class="book-section-head">
+          <h3>Sedang Hype</h3>
+          <span class="see-all">Lihat semua</span>
+        </div>
+        <div class="book-rec-grid">
+          <div onclick="openBookModal('buku1')" style="cursor:pointer;">
+            <div class="book-cover-wrap">
+              <span class="book-cover-badge hype">HYPE</span>
+              <img class="book-cover-img" src="../assets/covers/buku1.jpg" alt="Jejak Langkah">
+            </div>
+            <div class="book-rec-info">
+              <h4>Jejak Langkah</h4>
+              <p>Pramoedya Ananta Toer</p>
+              <div class="book-rec-stars">
+                <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half-filled"></i>
+                <span>4.8</span>
+              </div>
+            </div>
+          </div>
+          <div onclick="openBookModal('buku2')" style="cursor:pointer;">
+            <div class="book-cover-wrap">
+              <span class="book-cover-badge hype">HYPE</span>
+              <img class="book-cover-img" src="../assets/covers/buku2.jpg" alt="Perawan Remaja dalam Cengkeraman Militer">
+            </div>
+            <div class="book-rec-info">
+              <h4>Perawan Remaja dalam Cengkeraman Militer</h4>
+              <p>Pramoedya Ananta Toer</p>
+              <div class="book-rec-stars">
+                <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half-filled"></i>
+                <span>4.7</span>
+              </div>
+            </div>
+          </div>
+          <div onclick="openBookModal('buku3')" style="cursor:pointer;">
+            <div class="book-cover-wrap">
+              <span class="book-cover-badge hype">HYPE</span>
+              <img class="book-cover-img" src="../assets/covers/buku3.jpg" alt="A Little Love Story">
+            </div>
+            <div class="book-rec-info">
+              <h4>A Little Love Story</h4>
+              <p>Karya Independen</p>
+              <div class="book-rec-stars">
+                <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i>
+                <span>4.0</span>
+              </div>
+            </div>
+          </div>
+          <div onclick="openBookModal('buku4')" style="cursor:pointer;">
+            <div class="book-cover-wrap">
+              <span class="book-cover-badge hype">HYPE</span>
+              <img class="book-cover-img" src="../assets/covers/buku4.jpg" alt="Seporsi Mie Ayam Sebelum Mati">
+            </div>
+            <div class="book-rec-info">
+              <h4>Seporsi Mie Ayam Sebelum Mati</h4>
+              <p>Brian Khrisna</p>
+              <div class="book-rec-stars">
+                <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half-filled"></i>
+                <span>4.6</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-section">
+        <div class="book-section-head">
+          <h3>Top Rating</h3>
+          <span class="see-all">Lihat semua</span>
+        </div>
+        <div class="book-rec-grid">
+          <div onclick="openBookModal('buku5')" style="cursor:pointer;">
+            <div class="book-cover-wrap">
+              <span class="book-cover-badge top">TOP</span>
+              <img class="book-cover-img" src="../assets/covers/buku5.jpg" alt="Filosofi Teras">
+            </div>
+            <div class="book-rec-info">
+              <h4>Filosofi Teras</h4>
+              <p>Henry Manampiring</p>
+              <div class="book-rec-stars">
+                <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i>
+                <span>4.9</span>
+              </div>
+            </div>
+          </div>
+          <div onclick="openBookModal('buku6')" style="cursor:pointer;">
+            <div class="book-cover-wrap">
+              <span class="book-cover-badge top">TOP</span>
+              <img class="book-cover-img" src="../assets/covers/buku6.jpg" alt="Atomic Habits">
+            </div>
+            <div class="book-rec-info">
+              <h4>Atomic Habits</h4>
+              <p>James Clear</p>
+              <div class="book-rec-stars">
+                <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i>
+                <span>4.9</span>
+              </div>
+            </div>
+          </div>
+          <div onclick="openBookModal('buku7')" style="cursor:pointer;">
+            <div class="book-cover-wrap">
+              <span class="book-cover-badge top">TOP</span>
+              <img class="book-cover-img" src="../assets/covers/buku7.jpg" alt="The Alpha Girl's Guide">
+            </div>
+            <div class="book-rec-info">
+              <h4>The Alpha Girl's Guide</h4>
+              <p>Henry Manampiring</p>
+              <div class="book-rec-stars">
+                <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i>
+                <span>4.3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="modal-profil" class="modal-overlay">
+  <div class="modal">
+    <h3>Profil Saya</h3>
+    <div class="profile-header">
+      <div class="profile-avatar"><i class="ti ti-user"></i></div>
+      <div>
+        <h4>Administrator</h4>
+        <span class="badge badge-green">Admin</span>
+      </div>
+    </div>
+    <div class="profile-info">
+      <div class="profile-row"><i class="ti ti-mail"></i><span>admin@shottieslibrary.com</span></div>
+      <div class="profile-row"><i class="ti ti-phone"></i><span>081234500001</span></div>
+      <div class="profile-row"><i class="ti ti-id-badge-2"></i><span>ID Pengguna: ADM-0001</span></div>
+      <div class="profile-row"><i class="ti ti-calendar"></i><span>Bergabung sejak 01-01-2023</span></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-profil')">Tutup</button>
+      <button class="btn-save" onclick="closeModal('modal-profil');showToast('Fitur edit profil belum tersedia')">Edit Profil</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-buku1" class="modal-overlay">
+  <div class="modal book-detail-modal">
+    <div class="book-detail-head">
+      <img class="book-detail-cover-img" src="../assets/covers/buku1.jpg" alt="Jejak Langkah">
+      <div class="book-detail-meta">
+        <h3>Jejak Langkah</h3>
+        <p class="book-detail-author">Pramoedya Ananta Toer</p>
+        <div class="book-rec-stars" style="margin-bottom:0;">
+          <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half-filled"></i>
+          <span>4.8 / 5</span>
+        </div>
+      </div>
+    </div>
+    <div class="book-detail-synopsis">
+      <h4>Sinopsis</h4>
+      <p>Novel ketiga Tetralogi Buru yang menceritakan perjalanan Minke setelah lulus sekolah. Ia mulai membangun kesadaran nasionalisme, mendirikan organisasi, dan menggunakan jurnalistik sebagai senjata melawan penjajahan Belanda. Novel ini menggambarkan lahirnya pergerakan nasional Indonesia.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-buku1')">Tutup</button>
+      <button class="btn-save" onclick="closeModal('modal-buku1');showToast('Permintaan pinjam terkirim!')">Pinjam</button>
+    </div>
+  </div>
+</div>
+<div id="modal-buku2" class="modal-overlay">
+  <div class="modal book-detail-modal">
+    <div class="book-detail-head">
+      <img class="book-detail-cover-img" src="../assets/covers/buku2.jpg" alt="Perawan Remaja dalam Cengkeraman Militer">
+      <div class="book-detail-meta">
+        <h3>Perawan Remaja dalam Cengkeraman Militer</h3>
+        <p class="book-detail-author">Pramoedya Ananta Toer</p>
+        <div class="book-rec-stars" style="margin-bottom:0;">
+          <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half-filled"></i>
+          <span>4.7 / 5</span>
+        </div>
+      </div>
+    </div>
+    <div class="book-detail-synopsis">
+      <h4>Sinopsis</h4>
+      <p>Buku dokumenter yang mengangkat kisah tragis para gadis Indonesia yang dijanjikan pendidikan oleh Jepang pada masa Perang Dunia II, tetapi justru dijadikan korban eksploitasi oleh tentara Jepang. Sangat menyentuh dan membuka sisi sejarah yang jarang dibahas.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-buku2')">Tutup</button>
+      <button class="btn-save" onclick="closeModal('modal-buku2');showToast('Permintaan pinjam terkirim!')">Pinjam</button>
+    </div>
+  </div>
+</div>
+<div id="modal-buku3" class="modal-overlay">
+  <div class="modal book-detail-modal">
+    <div class="book-detail-head">
+      <img class="book-detail-cover-img" src="../assets/covers/buku3.jpg" alt="A Little Love Story">
+      <div class="book-detail-meta">
+        <h3>A Little Love Story</h3>
+        <p class="book-detail-author">Karya Independen</p>
+        <div class="book-rec-stars" style="margin-bottom:0;">
+          <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i>
+          <span>4.0 / 5</span>
+        </div>
+      </div>
+    </div>
+    <div class="book-detail-synopsis">
+      <h4>Sinopsis</h4>
+      <p>Berkisah tentang perjalanan cinta yang sederhana namun penuh makna. Cerita berfokus pada perasaan, kenangan, dan proses menemukan arti cinta dalam kehidupan sehari-hari.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-buku3')">Tutup</button>
+      <button class="btn-save" onclick="closeModal('modal-buku3');showToast('Permintaan pinjam terkirim!')">Pinjam</button>
+    </div>
+  </div>
+</div>
+<div id="modal-buku4" class="modal-overlay">
+  <div class="modal book-detail-modal">
+    <div class="book-detail-head">
+      <img class="book-detail-cover-img" src="../assets/covers/buku4.jpg" alt="Seporsi Mie Ayam Sebelum Mati">
+      <div class="book-detail-meta">
+        <h3>Seporsi Mie Ayam Sebelum Mati</h3>
+        <p class="book-detail-author">Brian Khrisna</p>
+        <div class="book-rec-stars" style="margin-bottom:0;">
+          <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half-filled"></i>
+          <span>4.6 / 5</span>
+        </div>
+      </div>
+    </div>
+    <div class="book-detail-synopsis">
+      <h4>Sinopsis</h4>
+      <p>Menceritakan tokoh utama yang menghadapi berbagai masalah hidup dan menemukan makna kebahagiaan melalui hal-hal sederhana. Novel ini menggabungkan humor, kesedihan, dan refleksi kehidupan yang dekat dengan pembaca muda.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-buku4')">Tutup</button>
+      <button class="btn-save" onclick="closeModal('modal-buku4');showToast('Permintaan pinjam terkirim!')">Pinjam</button>
+    </div>
+  </div>
+</div>
+<div id="modal-buku5" class="modal-overlay">
+  <div class="modal book-detail-modal">
+    <div class="book-detail-head">
+      <img class="book-detail-cover-img" src="../assets/covers/buku5.jpg" alt="Filosofi Teras">
+      <div class="book-detail-meta">
+        <h3>Filosofi Teras</h3>
+        <p class="book-detail-author">Henry Manampiring</p>
+        <div class="book-rec-stars" style="margin-bottom:0;">
+          <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i>
+          <span>4.9 / 5</span>
+        </div>
+      </div>
+    </div>
+    <div class="book-detail-synopsis">
+      <h4>Sinopsis</h4>
+      <p>Mengenalkan filsafat Stoikisme dengan bahasa yang ringan dan mudah dipahami. Buku ini mengajarkan cara mengendalikan emosi, menghadapi masalah hidup, dan fokus pada hal-hal yang bisa dikendalikan.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-buku5')">Tutup</button>
+      <button class="btn-save" onclick="closeModal('modal-buku5');showToast('Permintaan pinjam terkirim!')">Pinjam</button>
+    </div>
+  </div>
+</div>
+<div id="modal-buku6" class="modal-overlay">
+  <div class="modal book-detail-modal">
+    <div class="book-detail-head">
+      <img class="book-detail-cover-img" src="../assets/covers/buku6.jpg" alt="Atomic Habits">
+      <div class="book-detail-meta">
+        <h3>Atomic Habits</h3>
+        <p class="book-detail-author">James Clear</p>
+        <div class="book-rec-stars" style="margin-bottom:0;">
+          <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i>
+          <span>4.9 / 5</span>
+        </div>
+      </div>
+    </div>
+    <div class="book-detail-synopsis">
+      <h4>Sinopsis</h4>
+      <p>Menjelaskan bagaimana perubahan kecil yang dilakukan secara konsisten dapat menghasilkan perubahan besar dalam hidup. Buku ini memberikan strategi praktis untuk membangun kebiasaan baik dan menghilangkan kebiasaan buruk.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-buku6')">Tutup</button>
+      <button class="btn-save" onclick="closeModal('modal-buku6');showToast('Permintaan pinjam terkirim!')">Pinjam</button>
+    </div>
+  </div>
+</div>
+<div id="modal-buku7" class="modal-overlay">
+  <div class="modal book-detail-modal">
+    <div class="book-detail-head">
+      <img class="book-detail-cover-img" src="../assets/covers/buku7.jpg" alt="The Alpha Girl's Guide">
+      <div class="book-detail-meta">
+        <h3>The Alpha Girl's Guide</h3>
+        <p class="book-detail-author">Henry Manampiring</p>
+        <div class="book-rec-stars" style="margin-bottom:0;">
+          <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i>
+          <span>4.3 / 5</span>
+        </div>
+      </div>
+    </div>
+    <div class="book-detail-synopsis">
+      <h4>Sinopsis</h4>
+      <p>Panduan bagi perempuan muda untuk menjadi pribadi yang mandiri, percaya diri, cerdas, dan mampu mengambil keputusan sendiri tanpa bergantung pada orang lain.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-buku7')">Tutup</button>
+      <button class="btn-save" onclick="closeModal('modal-buku7');showToast('Permintaan pinjam terkirim!')">Pinjam</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="../assets/script.js"></script>
+</body>
+</html>

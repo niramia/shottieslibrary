@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Pengembalian - Shotties_Library</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <i class="ti ti-books"></i>
+      <span>SHOTTIES_LIBRARY</span>
+    </div>
+    <div class="sidebar-user">
+      <b>Administrator</b>
+      Masuk sebagai Admin
+    </div>
+    <div style="padding-top:8px;">
+      <a class="nav-item" data-page="dashboard.html" href="dashboard.html"><i class="ti ti-layout-dashboard"></i>Dashboard</a>
+      <a class="nav-item" data-page="buku.html" href="buku.html"><i class="ti ti-book"></i>Data Buku</a>
+      <a class="nav-item" data-page="anggota.html" href="anggota.html"><i class="ti ti-users"></i>Data Anggota</a>
+      <a class="nav-item" data-page="peminjaman.html" href="peminjaman.html"><i class="ti ti-arrow-bar-right"></i>Peminjaman</a>
+      <a class="nav-item active" data-page="pengembalian.html" href="pengembalian.html"><i class="ti ti-arrow-bar-left"></i>Pengembalian</a>
+    </div>
+    <div class="sidebar-footer">
+      <a class="btn-logout" href="../index.html" style="text-decoration:none;"><i class="ti ti-logout"></i>Keluar</a>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <h1>Data Pengembalian</h1>
+      <div class="topbar-right">
+        <i class="ti ti-bell" style="font-size:20px;cursor:pointer;color:#555;"></i>
+        <div class="account-menu">
+          <i class="ti ti-user-circle account-trigger" style="font-size:22px;color:#4F6815;" onclick="toggleAccountMenu(event)"></i>
+          <div class="account-dropdown" id="account-dropdown">
+            <a href="#" onclick="openModal('modal-profil','Profil Saya');return false;"><i class="ti ti-user"></i>Profil</a>
+            <a href="../index.html"><i class="ti ti-logout"></i>Keluar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-area">
+      <div class="toolbar">
+        <button class="btn-add" onclick="openTambahKembali()"><i class="ti ti-plus"></i>Catat Pengembalian</button>
+        <input type="text" id="search-kembali" placeholder="Cari nama, judul buku..." oninput="searchKembali()">
+        <button class="btn-search" onclick="searchKembali()">Cari</button>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <table>
+            <thead><tr><th>No</th><th>Nama</th><th>Judul Buku</th><th>Tgl Pinjam</th><th>Tgl Kembali</th><th>Denda</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="tabel-kembali">
+              <tr>
+                <td>1</td><td>Danika Marsya</td><td>The Alpha Girl's Guide</td><td>17-07-2023</td><td>19-07-2023</td><td>Rp 0</td>
+                <td><span class="badge badge-green">Kembali</span></td>
+                <td><button class="btn-sm del" onclick="deleteRow(this)">Hapus</button></td>
+              </tr>
+              <tr>
+                <td>2</td><td>Kenzo Nugraha</td><td>Atomic Habits</td><td>16-05-2024</td><td>-</td><td>Rp 5.000</td>
+                <td><span class="badge badge-red">Terlambat</span></td>
+                <td><button class="btn-sm del" onclick="prosesKembali(this)">Proses</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Catat Pengembalian -->
+<div id="modal-pengembalian" class="modal-overlay">
+  <div class="modal">
+    <h3>Catat Pengembalian</h3>
+    <div class="form-group">
+      <label>Nama Anggota</label>
+      <input type="text" id="input-kembali-nama" placeholder="Ketik nama anggota..." list="list-anggota-k">
+      <datalist id="list-anggota-k">
+        <option value="Kim Handi">
+        <option value="Anna Marju">
+        <option value="Intan Presia">
+      </datalist>
+    </div>
+    <div class="form-group">
+      <label>Judul Buku</label>
+      <input type="text" id="input-kembali-buku" placeholder="Ketik judul buku..." list="list-buku-k">
+      <datalist id="list-buku-k">
+        <option value="Jejak Langkah">
+        <option value="Perawan Remaja dalam Cengkeraman Militer">
+        <option value="A Little Love Story">
+        <option value="Seporsi Mie Ayam Sebelum Mati">
+        <option value="Filosofi Teras">
+        <option value="Atomic Habits">
+        <option value="The Alpha Girl's Guide">
+      </datalist>
+    </div>
+    <div class="form-group"><label>Tanggal Pinjam</label><input type="date" id="input-kembali-tgl-pinjam"></div>
+    <div class="form-group"><label>Tanggal Kembali</label><input type="date" id="input-kembali-tgl"></div>
+    <div class="form-group"><label>Denda (Rp)</label><input type="number" id="input-kembali-denda" placeholder="0" value="0" min="0"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-pengembalian')">Batal</button>
+      <button class="btn-save" onclick="simpanKembali()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Profil -->
+<div id="modal-profil" class="modal-overlay">
+  <div class="modal">
+    <h3>Profil Saya</h3>
+    <div class="profile-header">
+      <div class="profile-avatar"><i class="ti ti-user"></i></div>
+      <div><h4>Administrator</h4><span class="badge badge-green">Admin</span></div>
+    </div>
+    <div class="profile-info">
+      <div class="profile-row"><i class="ti ti-mail"></i><span>admin@shottieslibrary.com</span></div>
+      <div class="profile-row"><i class="ti ti-phone"></i><span>081234500001</span></div>
+      <div class="profile-row"><i class="ti ti-id-badge-2"></i><span>ID Pengguna: ADM-0001</span></div>
+      <div class="profile-row"><i class="ti ti-calendar"></i><span>Bergabung sejak 01-01-2023</span></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-profil')">Tutup</button>
+      <button class="btn-save" onclick="closeModal('modal-profil');showToast('Fitur edit profil belum tersedia')">Edit Profil</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="../assets/script.js"></script>
+<script>
+  function openTambahKembali() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('input-kembali-nama').value = '';
+    document.getElementById('input-kembali-buku').value = '';
+    document.getElementById('input-kembali-tgl-pinjam').value = '';
+    document.getElementById('input-kembali-tgl').value = today;
+    document.getElementById('input-kembali-denda').value = '0';
+    openModal('modal-pengembalian', 'Catat Pengembalian');
+  }
+
+  function formatTgl(raw) {
+    if (!raw) return '-';
+    const p = raw.split('-');
+    return `${p[2]}-${p[1]}-${p[0]}`;
+  }
+
+  function formatRupiah(angka) {
+    return 'Rp ' + parseInt(angka || 0).toLocaleString('id-ID');
+  }
+
+  function simpanKembali() {
+    const nama      = document.getElementById('input-kembali-nama').value.trim();
+    const buku      = document.getElementById('input-kembali-buku').value.trim();
+    const tglPinjam = document.getElementById('input-kembali-tgl-pinjam').value;
+    const tglKembali= document.getElementById('input-kembali-tgl').value;
+    const denda     = document.getElementById('input-kembali-denda').value;
+
+    if (!nama || !buku) {
+      showToast('Nama anggota dan judul buku wajib diisi!');
+      return;
+    }
+
+    const tbody = document.getElementById('tabel-kembali');
+    const rowCount = tbody.querySelectorAll('tr').length + 1;
+    const dendaNum = parseInt(denda || 0);
+    let statusBadge = '<span class="badge badge-green">Kembali</span>';
+    let aksiBtn = `<button class="btn-sm del" onclick="deleteRow(this)">Hapus</button>`;
+    if (dendaNum > 0) {
+      statusBadge = '<span class="badge badge-red">Terlambat</span>';
+      aksiBtn = `<button class="btn-sm proc" onclick="prosesKembali(this)">Proses</button>`;
+    }
+
+    const newRow = document.createElement('tr');
+    newRow.innerHTML = `
+      <td>${rowCount}</td>
+      <td>${nama}</td>
+      <td>${buku}</td>
+      <td>${formatTgl(tglPinjam)}</td>
+      <td>${formatTgl(tglKembali)}</td>
+      <td>${formatRupiah(denda)}</td>
+      <td>${statusBadge}</td>
+      <td>${aksiBtn}</td>
+    `;
+    tbody.appendChild(newRow);
+    closeModal('modal-pengembalian');
+    showToast('Pengembalian berhasil dicatat!');
+  }
+
+  function prosesKembali(btn) {
+    const row = btn.closest('tr');
+    row.cells[6].innerHTML = '<span class="badge badge-green">Kembali</span>';
+    btn.outerHTML = `<button class="btn-sm del" onclick="deleteRow(this)">Hapus</button>`;
+    showToast('Pengembalian dikonfirmasi!');
+  }
+
+  function searchKembali() {
+    const keyword = document.getElementById('search-kembali').value.toLowerCase();
+    const rows = document.getElementById('tabel-kembali').querySelectorAll('tr');
+    rows.forEach(row => {
+      const nama   = row.cells[1]?.textContent.toLowerCase() || '';
+      const buku   = row.cells[2]?.textContent.toLowerCase() || '';
+      const tglP   = row.cells[3]?.textContent.toLowerCase() || '';
+      const tglK   = row.cells[4]?.textContent.toLowerCase() || '';
+      const denda  = row.cells[5]?.textContent.toLowerCase() || '';
+      const status = row.cells[6]?.textContent.toLowerCase() || '';
+      row.style.display = (nama.includes(keyword) || buku.includes(keyword) || tglP.includes(keyword) || tglK.includes(keyword) || denda.includes(keyword) || status.includes(keyword)) ? '' : 'none';
+    });
+  }
+
+  document.getElementById('search-kembali').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') searchKembali();
+  });
+</script>
+</body>
+</html>

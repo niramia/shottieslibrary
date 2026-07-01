@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Anggota - Shotties_Library</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <i class="ti ti-books"></i>
+      <span>SHOTTIES_LIBRARY</span>
+    </div>
+    <div class="sidebar-user">
+      <b>Administrator</b>
+      Masuk sebagai Admin
+    </div>
+    <div style="padding-top:8px;">
+      <a class="nav-item" data-page="dashboard.html" href="dashboard.html"><i class="ti ti-layout-dashboard"></i>Dashboard</a>
+      <a class="nav-item" data-page="buku.html" href="buku.html"><i class="ti ti-book"></i>Data Buku</a>
+      <a class="nav-item active" data-page="anggota.html" href="anggota.html"><i class="ti ti-users"></i>Data Anggota</a>
+      <a class="nav-item" data-page="peminjaman.html" href="peminjaman.html"><i class="ti ti-arrow-bar-right"></i>Peminjaman</a>
+      <a class="nav-item" data-page="pengembalian.html" href="pengembalian.html"><i class="ti ti-arrow-bar-left"></i>Pengembalian</a>
+    </div>
+    <div class="sidebar-footer">
+      <a class="btn-logout" href="../index.html" style="text-decoration:none;"><i class="ti ti-logout"></i>Keluar</a>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <h1>Data Anggota</h1>
+      <div class="topbar-right">
+        <i class="ti ti-bell" style="font-size:20px;cursor:pointer;color:#555;"></i>
+        <div class="account-menu">
+          <i class="ti ti-user-circle account-trigger" style="font-size:22px;color:#4F6815;" onclick="toggleAccountMenu(event)"></i>
+          <div class="account-dropdown" id="account-dropdown">
+            <a href="#" onclick="openModal('modal-profil','Profil Saya');return false;"><i class="ti ti-user"></i>Profil</a>
+            <a href="../index.html"><i class="ti ti-logout"></i>Keluar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-area">
+      <div class="toolbar">
+        <button class="btn-add" onclick="openTambahAnggota()"><i class="ti ti-plus"></i>Tambah Anggota</button>
+        <input type="text" id="search-anggota" placeholder="Cari nama, email, no.hp..." oninput="searchAnggota()">
+        <button class="btn-search" onclick="searchAnggota()">Cari</button>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <table>
+            <thead><tr><th>No</th><th>Nama</th><th>Email</th><th>No. HP</th><th>Tgl Daftar</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="tabel-anggota">
+              <tr>
+                <td>1</td><td>Ozan Kwon</td><td>nyulmanyun@mail.com</td><td>081234567890</td><td>17-03-2023</td>
+                <td><span class="badge badge-green">Aktif</span></td>
+                <td><button class="btn-sm edit" onclick="editAnggota(this)">Edit</button><button class="btn-sm del" onclick="deleteRow(this)">Hapus</button></td>
+              </tr>
+              <tr>
+                <td>2</td><td>Nyoman Ayu Carmenita</td><td>memengemas@mail.com</td><td>081234567891</td><td>05-03-2024</td>
+                <td><span class="badge badge-green">Aktif</span></td>
+                <td><button class="btn-sm edit" onclick="editAnggota(this)">Edit</button><button class="btn-sm del" onclick="deleteRow(this)">Hapus</button></td>
+              </tr>
+              <tr>
+                <td>3</td><td>Manda Jiranti</td><td>swagiejie@mail.com</td><td>081234567892</td><td>14-02-2024</td>
+                <td><span class="badge badge-red">Nonaktif</span></td>
+                <td><button class="btn-sm edit" onclick="editAnggota(this)">Edit</button><button class="btn-sm del" onclick="deleteRow(this)">Hapus</button></td>
+              </tr>
+              <tr>
+                <td>4</td><td>Sean Hardian</td><td>sealion@mail.com</td><td>089765678168</td><td>10-05-2024</td>
+                <td><span class="badge badge-red">Nonaktif</span></td>
+                <td><button class="btn-sm edit" onclick="editAnggota(this)">Edit</button><button class="btn-sm del" onclick="deleteRow(this)">Hapus</button></td>
+              </tr>
+              <tr>
+                <td>5</td><td>Danika Marsya</td><td>nidontknow@mail.com</td><td>084916567472</td><td>25-09-2023</td>
+                <td><span class="badge badge-green">Aktif</span></td>
+                <td><button class="btn-sm edit" onclick="editAnggota(this)">Edit</button><button class="btn-sm del" onclick="deleteRow(this)">Hapus</button></td>
+             </tr>
+             <tr>
+                <td>6</td><td>Kenzo Nugraha</td><td>zoopark@mail.com</td><td>085796567713</td><td>10-05-2024</td>
+                <td><span class="badge badge-red">Nonaktif</span></td>
+                <td><button class="btn-sm edit" onclick="editAnggota(this)">Edit</button><button class="btn-sm del" onclick="deleteRow(this)">Hapus</button></td>
+             </tr>
+             <tr>
+                <td>6</td><td>Julian Mahendra</td><td>julianmahen@mail.com</td><td>085796208431</td><td>22-11-2023</td>
+                <td><span class="badge badge-green">Aktif</span></td>
+                <td><button class="btn-sm edit" onclick="editAnggota(this)">Edit</button><button class="btn-sm del" onclick="deleteRow(this)">Hapus</button></td>
+             <tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tambah/Edit Anggota -->
+<div id="modal-anggota" class="modal-overlay">
+  <div class="modal">
+    <h3 id="modal-anggota-title">Tambah Anggota</h3>
+    <div class="form-group"><label>Nama Lengkap</label><input type="text" id="input-nama" placeholder="Nama lengkap anggota"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="input-email" placeholder="email@contoh.com"></div>
+    <div class="form-group"><label>No. HP</label><input type="text" id="input-hp" placeholder="081xxxxxxxxx"></div>
+    <div class="form-group"><label>Tanggal Daftar</label><input type="date" id="input-tgl"></div>
+    <div class="form-group">
+      <label>Status</label>
+      <select id="input-status">
+        <option value="Aktif">Aktif</option>
+        <option value="Nonaktif">Nonaktif</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-anggota')">Batal</button>
+      <button class="btn-save" onclick="simpanAnggota()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Profil -->
+<div id="modal-profil" class="modal-overlay">
+  <div class="modal">
+    <h3>Profil Saya</h3>
+    <div class="profile-header">
+      <div class="profile-avatar"><i class="ti ti-user"></i></div>
+      <div><h4>Administrator</h4><span class="badge badge-green">Admin</span></div>
+    </div>
+    <div class="profile-info">
+      <div class="profile-row"><i class="ti ti-mail"></i><span>admin@shottieslibrary.com</span></div>
+      <div class="profile-row"><i class="ti ti-phone"></i><span>081234500001</span></div>
+      <div class="profile-row"><i class="ti ti-id-badge-2"></i><span>ID Pengguna: ADM-0001</span></div>
+      <div class="profile-row"><i class="ti ti-calendar"></i><span>Bergabung sejak 01-01-2023</span></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-profil')">Tutup</button>
+      <button class="btn-save" onclick="closeModal('modal-profil');showToast('Fitur edit profil belum tersedia')">Edit Profil</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="../assets/script.js"></script>
+<script>
+  let editingRowAnggota = null;
+
+  function openTambahAnggota() {
+    editingRowAnggota = null;
+    document.getElementById('modal-anggota-title').textContent = 'Tambah Anggota';
+    document.getElementById('input-nama').value = '';
+    document.getElementById('input-email').value = '';
+    document.getElementById('input-hp').value = '';
+    document.getElementById('input-status').value = 'Aktif';
+    document.getElementById('input-tgl').value = new Date().toISOString().split('T')[0];
+    openModal('modal-anggota', 'Tambah Anggota');
+  }
+
+  function editAnggota(btn) {
+    const row = btn.closest('tr');
+    editingRowAnggota = row;
+    const cells = row.querySelectorAll('td');
+    document.getElementById('modal-anggota-title').textContent = 'Edit Anggota';
+    document.getElementById('input-nama').value = cells[1].textContent.trim();
+    document.getElementById('input-email').value = cells[2].textContent.trim();
+    document.getElementById('input-hp').value = cells[3].textContent.trim();
+    const tglParts = cells[4].textContent.trim().split('-');
+    if (tglParts.length === 3) {
+      document.getElementById('input-tgl').value = `${tglParts[2]}-${tglParts[1]}-${tglParts[0]}`;
+    }
+    document.getElementById('input-status').value = cells[5].querySelector('span')?.textContent.trim() || 'Aktif';
+    openModal('modal-anggota', 'Edit Anggota');
+  }
+
+  function simpanAnggota() {
+    const nama   = document.getElementById('input-nama').value.trim();
+    const email  = document.getElementById('input-email').value.trim();
+    const hp     = document.getElementById('input-hp').value.trim();
+    const tglRaw = document.getElementById('input-tgl').value;
+    const status = document.getElementById('input-status').value;
+
+    if (!nama || !email || !hp) {
+      showToast('Nama, email, dan No. HP wajib diisi!');
+      return;
+    }
+
+    let tglFormatted = '-';
+    if (tglRaw) {
+      const p = tglRaw.split('-');
+      tglFormatted = `${p[2]}-${p[1]}-${p[0]}`;
+    }
+
+    const statusClass = status === 'Aktif' ? 'badge-green' : 'badge-red';
+    const tbody = document.getElementById('tabel-anggota');
+
+    if (editingRowAnggota) {
+      const cells = editingRowAnggota.querySelectorAll('td');
+      cells[1].textContent = nama;
+      cells[2].textContent = email;
+      cells[3].textContent = hp;
+      cells[4].textContent = tglFormatted;
+      cells[5].innerHTML = `<span class="badge ${statusClass}">${status}</span>`;
+      showToast('Data anggota berhasil diperbarui!');
+    } else {
+      const rowCount = tbody.querySelectorAll('tr').length + 1;
+      const newRow = document.createElement('tr');
+      newRow.innerHTML = `
+        <td>${rowCount}</td>
+        <td>${nama}</td>
+        <td>${email}</td>
+        <td>${hp}</td>
+        <td>${tglFormatted}</td>
+        <td><span class="badge ${statusClass}">${status}</span></td>
+        <td>
+          <button class="btn-sm edit" onclick="editAnggota(this)">Edit</button>
+          <button class="btn-sm del" onclick="deleteRow(this)">Hapus</button>
+        </td>
+      `;
+      tbody.appendChild(newRow);
+      showToast('Anggota berhasil ditambahkan!');
+    }
+
+    closeModal('modal-anggota');
+    editingRowAnggota = null;
+  }
+
+  function searchAnggota() {
+    const keyword = document.getElementById('search-anggota').value.toLowerCase();
+    const rows = document.getElementById('tabel-anggota').querySelectorAll('tr');
+    rows.forEach(row => {
+      const nama   = row.cells[1]?.textContent.toLowerCase() || '';
+      const email  = row.cells[2]?.textContent.toLowerCase() || '';
+      const hp     = row.cells[3]?.textContent.toLowerCase() || '';
+      const tgl    = row.cells[4]?.textContent.toLowerCase() || '';
+      const status = row.cells[5]?.textContent.toLowerCase() || '';
+      row.style.display = (nama.includes(keyword) || email.includes(keyword) || hp.includes(keyword) || tgl.includes(keyword) || status.includes(keyword)) ? '' : 'none';
+    });
+  }
+
+  document.getElementById('search-anggota').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') searchAnggota();
+  });
+</script>
+</body>
+</html>
